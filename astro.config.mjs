@@ -7,7 +7,7 @@ import cloudflare from '@astrojs/cloudflare';
 const site = 'https://igorotstonepark.com';
 
 // Hybrid output: the content pages are prerendered (static) while the
-// /api/weather endpoint runs on the Cloudflare Worker (server-side fetch + cache).
+// retired /api/weather endpoint returns 410 on the Cloudflare Worker.
 export default defineConfig({
   site: site || undefined,
   output: 'server',

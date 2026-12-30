@@ -1,0 +1,389 @@
+---
+import PrivacyNotice from '../components/PrivacyNotice.astro';
+import '../styles/global.css';
+export const prerender = true;
+const canonical = new URL('/baguio-travel-map/', Astro.site);
+const routes = [
+  {
+    "color": "#893f27",
+    "fil": "Sining at bato",
+    "en": "Culture in stone",
+    "time": "08:30–14:30",
+    "intro": "Para sa mahilig sa sining. Mula sentro, magtaxi nang 15–30 min pa-Mirador. Maglaan ng 45 min sa tanghalian at 25–50 min pabalik mula Pinsao. Tanungin muna ang Tam-awan kung may palihan sa araw mo.",
+    "english": "For art lovers. Take a taxi from downtown to Mirador in 15–30 min. Allow 45 min for lunch and 25–50 min back from Pinsao. Ask Tam-awan about workshops before choosing a date.",
+    "stops": [
+      {
+        "id": 1,
+        "name": "Mirador Heritage & Eco-Spirituality Park",
+        "path": "mirador-park",
+        "duration": "08:30 · 45–60 min",
+        "fil": "Sa pasukan, alamin ang bayad at bukas na daan. Manahimik sa mga lugar-dasalan at iwasan ang pribadong bahay-retreat.",
+        "en": "Check the fee and open paths at the gate. Keep quiet near prayer spaces and stay out of private retreat areas."
+      },
+      {
+        "id": 2,
+        "name": "Tam-awan Village",
+        "path": "tam-awan-village",
+        "duration": "10:00 · 60–75 min",
+        "fil": "Taxi 15–30 min. Magbayad sa pasukan. Ihambing ang mga muling itinayong bahay at likha sa galeriya. Magpaalam bago kumuha ng larawan.",
+        "en": "Taxi 15–30 min. Pay admission at the gate. Compare the reconstructed houses with work in the gallery. Ask before taking photos."
+      },
+      {
+        "id": 3,
+        "name": "Igorot Stone Kingdom",
+        "path": "fees",
+        "duration": "12:15 · 60–75 min",
+        "fil": "Taxi 5–15 min pagkatapos kumain. Tingnan ang bayad sa araw ng punta. Sa ibaba pa lang kita na ang mga patong ng bato. Laktawan ang basang hagdan.",
+        "en": "Taxi 5–15 min after lunch. Check the day’s admission. You can see the tiers of stone from below. Skip wet stairs."
+      }
+    ]
+  },
+  {
+    "color": "#226248",
+    "fil": "Mga halaman at gulod",
+    "en": "Plants and ridges",
+    "time": "08:30–13:00",
+    "intro": "Para sa mahilig sa halaman. Magtaxi mula sentro nang 10–25 min. Tingnan muna sa VISITA ang bukas na parke at mga tiket. Magbaon ng meryenda at maglaan ng 25–50 min pabalik sa sentro.",
+    "english": "For plant lovers. Take a taxi from downtown in 10–25 min. Check park access and tickets on VISITA first. Pack a snack and allow 25–50 min back downtown.",
+    "stops": [
+      {
+        "id": 4,
+        "name": "Baguio Botanical Garden",
+        "path": "baguio-botanical-garden",
+        "duration": "08:30 · 60–75 min",
+        "fil": "Pagkabayad sa pasukan, pumili ng maikling daan at hanapin ang mga etiketa ng halaman. Iwan ang mga dahon sa puno.",
+        "en": "After paying admission, take a short garden path and look for plant labels. Leave the foliage intact."
+      },
+      {
+        "id": 5,
+        "name": "Wright Park · Pool of Pines",
+        "path": "wright-park",
+        "duration": "10:00 · 30–45 min",
+        "fil": "Taxi 10–20 min paakyat sa tabi ng Pool of Pines. Sundin ang nakapaskil na patakaran. Lakad sa lilim, walang kailangang arkilahing kabayo.",
+        "en": "Taxi 10–20 min to the upper pool. Follow posted access rules. Walk under the pines without booking a horse ride."
+      },
+      {
+        "id": 6,
+        "name": "Mines View Park",
+        "path": "mines-view-park",
+        "duration": "11:15 · 25–40 min",
+        "fil": "Taxi 10–25 min. Tingnan ang singil sa pasukan. Manatili sa likod ng harang habang tanaw ang lambak. Kung makapal ang hamog, sa Wright Park na magtapos.",
+        "en": "Taxi 10–25 min. Check gate charges. View the valley from behind the railing. In dense fog finish at Wright Park."
+      }
+    ]
+  },
+  {
+    "color": "#135886",
+    "fil": "Lakad sa tabi ng lawa",
+    "en": "Lakeside walk",
+    "time": "08:00–10:00",
+    "intro": "Para sa maikling lakad sa Burnham Park. Mula ibabang Session Road, maglakad nang 5–15 min. Libre ang pasok sa parke. Hindi kailangan ng bangka. Alamin sa tauhan ang mga saradong daanan bago umikot.",
+    "english": "A short Burnham Park walk. Allow 5–15 min on foot from lower Session Road. Park entry is free. No boat booking needed. Ask staff about path closures before setting off.",
+    "stops": [
+      {
+        "id": 7,
+        "name": "Melvin Jones Grandstand",
+        "path": "",
+        "duration": "08:00 · 10–15 min",
+        "fil": "Tanawin ang malawak na damuhan mula sa pampublikong daan sa silangan. Huwag pumasok sa bakod ng anumang pagtitipon.",
+        "en": "Look across the field from the public path on the east side. Stay outside any event barriers."
+      },
+      {
+        "id": 8,
+        "name": "Burnham Lake",
+        "path": "burnham-park",
+        "duration": "08:30 · 30–40 min",
+        "fil": "Lakad 5–15 min. Sundan ang bukas na pampang para sa larawan ng repleksiyon. May hiwalay na bayad ang pagsakay kung pinapayagan.",
+        "en": "Walk 5–15 min. Follow the open shore for reflection photos. Boat hire costs extra when permitted."
+      },
+      {
+        "id": 9,
+        "name": "Baguio Orchidarium",
+        "path": "",
+        "duration": "09:25 · 20–30 min",
+        "fil": "Lakad 5–15 min patungong Shanum Street. Tingnan ang mga bulaklak mula sa bukas na pasilyo. Magpaalam bago pumasok sa puwesto o kumuha ng larawan.",
+        "en": "Walk 5–15 min toward Shanum Street. Look for blooms from open aisles. Ask before entering stalls or taking pictures."
+      }
+    ]
+  },
+  {
+    "color": "#73417a",
+    "fil": "Kasama ang mga bata",
+    "en": "Family discovery walk",
+    "time": "09:00–12:00",
+    "intro": "Para sa batang marunong nang maglakad sa lungsod. Mula sentro, taxi 5–15 min papuntang museo. Martes hanggang Linggo ang nakalistang araw. Tumawag muna sa 074 248 1147 para sa grupo o espesyal na pangangailangan.",
+    "english": "For children comfortable walking in town. Taxi 5–15 min from downtown to the museum. Listed days are Tuesday through Sunday. Call 074 248 1147 ahead for groups or access needs.",
+    "stops": [
+      {
+        "id": 10,
+        "name": "Baguio Museum",
+        "path": "",
+        "duration": "09:00 · 45–60 min",
+        "fil": "Sa Governor Pack Road, itanong ang bayad ng bata sa pasukan. Papiliin siya ng isang bagay sa eksibit at hulaan kung paano iyon ginagamit.",
+        "en": "On Governor Pack Road, ask for the child rate at reception. Let each child pick an object and guess how it was used."
+      },
+      {
+        "id": 11,
+        "name": "Session Road",
+        "path": "",
+        "duration": "10:20 · 25–35 min",
+        "fil": "Lakad 10–20 min sa bangketa hanggang sa tindahan ng meryenda. Walang tiket sa kalye. Hawakan ang kamay ng bata sa tawiran.",
+        "en": "Walk 10–20 min on sidewalks to a snack stop. The street needs no ticket. Hold hands at crossings."
+      },
+      {
+        "id": 12,
+        "name": "Baguio Cathedral",
+        "path": "",
+        "duration": "11:15 · 15–25 min",
+        "fil": "Lakad 5–15 min sa hagdan o taxi 10–20 min sa Cathedral Loop. Bilangin ang mga tore mula sa labas. Huwag sumingit sa misa. Walang kailangang paglilibot sa loob.",
+        "en": "Walk 5–15 min up the steps or taxi 10–20 min via Cathedral Loop. Count the towers from outside. Respect services. No interior tour needed."
+      }
+    ]
+  },
+  {
+    "color": "#735206",
+    "fil": "Bukirin ng La Trinidad",
+    "en": "La Trinidad farm country",
+    "time": "08:00–13:30",
+    "intro": "Para sa gustong makita ang taniman. Mula Baguio, taxi 15–35 min pahilaga. Pagkasunduan ang paghihintay at sundo bago umalis. Maglaan ng isang oras sa tanghalian at 40–90 min pabalik sa Baguio.",
+    "english": "For a look at highland farming. Taxi north from Baguio in 15–35 min. Agree on waiting and pickup arrangements before leaving. Allow an hour for lunch and 40–90 min back to Baguio.",
+    "stops": [
+      {
+        "id": 13,
+        "name": "Bell Church",
+        "path": "",
+        "duration": "08:00 · 20–30 min",
+        "fil": "Sa hangganan ng lungsod, tingnan muna kung pinapapasok ang bisita at kung may alituntunin sa donasyon. Magdamit nang maayos at huwag kunan ang nagdarasal.",
+        "en": "At the city boundary check visitor access and donation notices first. Dress modestly and respect worshippers’ privacy."
+      },
+      {
+        "id": 14,
+        "name": "Colors of StoBoSa",
+        "path": "",
+        "duration": "08:45 · 10–15 min",
+        "fil": "Taxi 5–15 min. Tumingin lamang mula sa ligtas at pinapayagang pampublikong puwesto. Walang kailangang pasukin na bahay. Kung walang legal na babaan, dumiretso sa bukid.",
+        "en": "Taxi 5–15 min. View the hillside only from a safe, permitted public spot. No home visits. If there is no legal drop-off, continue to the farm."
+      },
+      {
+        "id": 15,
+        "name": "La Trinidad Strawberry Farm",
+        "path": "",
+        "duration": "09:45 · 45–75 min",
+        "fil": "Taxi 20–45 min. Magtanong sa magsasaka kung may puwedeng pitasin at magkano ang bawat kilo. Kailangan ng pahintulot bago tumapak sa taniman. Kung sarado, sa mga tindahan na lang bumili.",
+        "en": "Taxi 20–45 min. Ask growers what is ripe and how they charge by weight. Get permission before entering plots. If closed, buy from the stalls instead."
+      }
+    ]
+  }
+];
+const faq = [
+  [
+    "Kaya ba sa kalahating araw?",
+    "Can I do this in half a day?",
+    "Oo. Piliin ang lawa para sa dalawang oras o ang museo at sentro para sa tatlo. Hiwalay na umaga ang Pinsao.",
+    "Yes. Pick the lake for two hours or the museum and downtown for three. Give Pinsao a separate morning."
+  ],
+  [
+    "Kailangan ba ng kotse?",
+    "Do I need a car?",
+    "Puwedeng lakarin ang Burnham. Sa hilaga, tiyaking may masasakyan pabalik bago bumaba sa bukid.",
+    "Walk around Burnham. To the north, secure a return ride before getting out at the farm."
+  ],
+  [
+    "Paano kung umuulan?",
+    "What if it rains?",
+    "Sa malakas na ulan, ipagpaliban ang mga gulod. Kung ligtas ang biyahe at bukas ang museo, doon na lang magtagal.",
+    "Postpone ridge visits in heavy rain. If travel is safe and the museum is open, spend longer there."
+  ],
+  [
+    "Puwede ba ang stroller?",
+    "Can we bring a stroller?",
+    "Piliin ang bukas na patag na bahagi ng lawa. Iwasan ang hagdan ng katedral at itanong sa museo ang pasukang walang baitang.",
+    "Choose an open, level lakeside stretch. Avoid the cathedral stairs and ask the museum about step-free entry."
+  ]
+];
+const sources = [
+  [
+    "Baguio VISITA",
+    "https://visita.baguio.gov.ph/park-tickets"
+  ],
+  [
+    "Mirador",
+    "https://mirador.phjesuits.org/mirador-heritage-and-eco-spirituality-park/"
+  ],
+  [
+    "Burnham Park",
+    "https://etourism.e.gov.ph/places/burnham-park"
+  ],
+  [
+    "Baguio Museum",
+    "https://www.visitmuseums.ph/listings/baguio-museum-inc"
+  ],
+  [
+    "Baguio Cathedral",
+    "https://etourism.e.gov.ph/places/baguio-cathedral"
+  ],
+  [
+    "Benguet Tourism",
+    "https://tourism.benguet.gov.ph/tourist_spots/la-trinidads-strawberry-farm/"
+  ],
+  [
+    "Baguio CDRRMO",
+    "https://www.cdrrmo.baguio.gov.ph/contact-us"
+  ]
+];
+---
+<!doctype html>
+<html lang="fil">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-9279583389810634" />
+    <template data-adsense-disabled><script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9279583389810634" crossorigin="anonymous"></script></template>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Baguio Travel Map | 5 Ruta sa Baguio at La Trinidad</title>
+<meta name="description" content="Piliin ang ruta sa Baguio at La Trinidad. Ihambing ang 15 hintuan, oras sa taxi, lakad at mga dapat itanong bago bumiyahe."/>
+<link rel="canonical" href={canonical}/>
+<link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+<main>
+<header><a href="/">Igorot Stone Kingdom</a><div><button data-lang="fil" aria-pressed="true">FIL</button><button data-lang="en" aria-pressed="false">EN</button></div></header>
+<h1><span class="lang-fil">Mapa ng Baguio at La Trinidad · 5 ruta</span><span class="lang-en" lang="en">Baguio and La Trinidad · 5 routes</span></h1>
+<p class="lang-fil">Pumili ng isang ruta bawat umaga para hindi pabalik-balik sa trapiko. Nasa kabundukan ang Baguio kaya lawa ang tampok sa rutang pantubig. Tantiyang oras ang nasa ibaba, kasama ang pahinga. Magdagdag ng oras sa pista at katapusan ng linggo.</p>
+<p class="lang-en" lang="en">Pick one route per morning to avoid crossing town twice. Mountainous Baguio trades the coast for a lake walk. Times are planning estimates with breaks. Add time on festival days and weekends.</p>
+<div class="atlas">
+<figure><svg viewBox="0 0 270 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Baguio • 1–15">
+<rect width="270" height="380" rx="16" fill="#ede6d1"/>
+<path d="M0 88Q37 2 72 66T164 77T270 28V0H0Z" fill="#cddcc3"/>
+<path d="M0 180Q36 121 80 164T176 150T270 99M0 192Q36 133 80 176T176 162T270 111M0 204Q36 145 80 188T176 174T270 123" stroke="#c1b899" fill="none"/>
+<g fill="#284c38" font-size="16" font-weight="700"><text x="144" y="38">La Trinidad</text><text x="18" y="329">Burnham</text><text x="83" y="204">Baguio</text><text x="228" y="87">N</text><path d="M235 92l-8 28 8-6 8 6Z"/></g>
+<ellipse cx="68" cy="279" rx="29" ry="26" fill="#a3d1dc"/>
+<path d="M205 357v-40m-17 26 17-42 17 42zm35 14v-26m-10 14 10-24 11 24z" fill="#50755c" stroke="#50755c"/>
+<g fill="#893f27">
+<polyline points="30,221 43,144 58,97" fill="none" stroke="#893f27" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="30" cy="221" r="15"/><text x="30" y="227" font-size="17" font-weight="700" text-anchor="middle" fill="white">1</text>
+<circle cx="43" cy="144" r="15"/><text x="43" y="150" font-size="17" font-weight="700" text-anchor="middle" fill="white">2</text>
+<circle cx="58" cy="97" r="15"/><text x="58" y="103" font-size="17" font-weight="700" text-anchor="middle" fill="white">3</text></g>
+<g fill="#226248">
+<polyline points="169,227 211,239 248,194" fill="none" stroke="#226248" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="169" cy="227" r="15"/><text x="169" y="233" font-size="17" font-weight="700" text-anchor="middle" fill="white">4</text>
+<circle cx="211" cy="239" r="15"/><text x="211" y="245" font-size="17" font-weight="700" text-anchor="middle" fill="white">5</text>
+<circle cx="248" cy="194" r="15"/><text x="248" y="200" font-size="17" font-weight="700" text-anchor="middle" fill="white">6</text></g>
+<g fill="#135886">
+<polyline points="112,267 70,270 26,267" fill="none" stroke="#135886" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="112" cy="267" r="15"/><text x="112" y="273" font-size="17" font-weight="700" text-anchor="middle" fill="white">7</text>
+<circle cx="70" cy="270" r="15"/><text x="70" y="276" font-size="17" font-weight="700" text-anchor="middle" fill="white">8</text>
+<circle cx="26" cy="267" r="15"/><text x="26" y="273" font-size="17" font-weight="700" text-anchor="middle" fill="white">9</text></g>
+<g fill="#73417a">
+<polyline points="139,349 151,299 181,268" fill="none" stroke="#73417a" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="139" cy="349" r="15"/><text x="139" y="355" font-size="17" font-weight="700" text-anchor="middle" fill="white">10</text>
+<circle cx="151" cy="299" r="15"/><text x="151" y="305" font-size="17" font-weight="700" text-anchor="middle" fill="white">11</text>
+<circle cx="181" cy="268" r="15"/><text x="181" y="274" font-size="17" font-weight="700" text-anchor="middle" fill="white">12</text></g>
+<g fill="#735206">
+<polyline points="116,157 124,104 118,33" fill="none" stroke="#735206" stroke-width="4" stroke-dasharray="5 3"/>
+<circle cx="116" cy="157" r="15"/><text x="116" y="163" font-size="17" font-weight="700" text-anchor="middle" fill="white">13</text>
+<circle cx="124" cy="104" r="15"/><text x="124" y="110" font-size="17" font-weight="700" text-anchor="middle" fill="white">14</text>
+<circle cx="118" cy="33" r="15"/><text x="118" y="39" font-size="17" font-weight="700" text-anchor="middle" fill="white">15</text></g>
+</svg>
+<figcaption><span class="lang-fil">Gabay sa pagkakasunod lamang. Hindi ayon sa sukat.</span><span class="lang-en" lang="en">Stop order only. Not to scale.</span></figcaption></figure>
+<nav>{routes.map((r,i)=>(
+  <div style={{borderColor:r.color}}>
+    <a href={'#route-'+i}><span class="lang-fil">{r.fil}</span><span class="lang-en" lang="en">{r.en}</span></a>
+    <strong>{r.time}</strong>
+    {r.stops.map(s=><a href={'#stop-'+s.id}>{s.id} · {s.name}</a>)}
+  </div>
+))}</nav>
+</div>
+{routes.map((r,i)=>(
+<section id={'route-'+i} style={{borderColor:r.color}}>
+  <h2><span class="lang-fil">{r.fil}</span><span class="lang-en" lang="en">{r.en}</span></h2>
+  <strong>{r.time}</strong>
+  <p class="lang-fil">{r.intro}</p><p class="lang-en" lang="en">{r.english}</p>
+  {r.stops.map(s=>(
+    <article id={'stop-'+s.id}>
+      <h3><b style={{background:r.color}}>{s.id}</b> {s.path ? <a href={'/'+s.path+'/'}>{s.name}</a> : s.name}</h3>
+      <strong>{s.duration}</strong>
+      <p class="lang-fil">{s.fil}</p><p class="lang-en" lang="en">{s.en}</p>
+    </article>
+  ))}
+  {r.stops.some(stop => stop.name === 'Igorot Stone Kingdom') && (
+    <aside class="private-tour">
+      <h3><span class="lang-fil">Opsyonal na pribadong paglilibot na may sundo sa hotel</span><span class="lang-en" lang="en">Optional private tour with hotel pickup</span></h3>
+      <p class="lang-fil">Kung ayaw mong maghanap ng taxi sa bawat hintuan, may sariling ruta ang Glass and Kingdoms Tour sa Igorot Stone Kingdom, Dragon Treasure Castle at iba pang lugar. Suriin ang sakop ng sundo at mga tiket na kasama sa napiling pakete. Maaari mo ring sundan nang mag-isa ang ruta sa itaas.</p>
+      <p class="lang-en" lang="en">To skip arranging taxis between stops, consider the Glass and Kingdoms Tour. It follows its own itinerary including Igorot Stone Kingdom and Dragon Treasure Castle. Check hotel pickup coverage and which admission fees your package includes. You can also follow the independent route above.</p>
+      <p class="lang-fil">Maaari kaming kumita ng komisyon kung magbu-book ka sa link na ito. Kapag pinindot mo ito, matatanggap ng Klook ang datos ng pag-click at impormasyon mula sa iyong browser.</p>
+      <p class="lang-en" lang="en">We may earn a commission if you book through this link. Clicking sends referral and browser information to Klook.</p>
+      <a href={'https://affiliate.klook.com/redirect?aid=151254&aff_adid=1723200&k_site=https%3A%2F%2Fwww.klook.com%2Fen-PH%2Factivity%2F177982-glass-and-kingdoms-tour-in-baguio%2F'} target="_blank" rel="sponsored noopener noreferrer">
+        <span class="lang-fil">Mag-book ng pribadong tour sa Klook ↗</span>
+        <span class="lang-en" lang="en">Book the private tour on Klook ↗</span>
+      </a>
+    </aside>
+  )}
+</section>
+))}
+<section>
+<h2><span class="lang-fil">Bago umalis</span><span class="lang-en" lang="en">Before you leave</span></h2>
+<p class="lang-fil">Mas tuyo karaniwan ang Enero at Pebrero. Iwasan ang oras ng parada ng Panagbenga. Tingnan ang abiso sa panahon, ihanda ang maliliit na perang piso para sa taxi at kumpirmahin kung tumatanggap ng kard. I-save ang mapa at sunduan kahit walang signal. Magdala ng adaptor na angkop sa charger.</p>
+<p class="lang-en" lang="en">January and February are usually drier. Avoid Panagbenga parade hours. Check weather alerts, carry small peso bills for taxis and confirm card acceptance. Save the map and meeting point offline. Pack a compatible plug adapter.</p>
+<p class="lang-fil">Kung mula sa ibang bansa, suriin ang mga tuntunin sa pasaporte at visa para sa iyong nasyonalidad. Magtago ng ligtas na kopya ng dokumento at seguro. Bantayan ang bag sa mataong daan. Sa emerhensiya, tumawag sa 911.</p>
+<p class="lang-en" lang="en">International visitors should check passport and visa rules for their nationality. Keep secure copies of documents and insurance. Watch bags on crowded streets. In an emergency call 911.</p>
+<a href="/taxi-grab/">Taxi / Grab</a> · <a href="/rainy-day-baguio/"><span class="lang-fil">Kapag umuulan</span><span class="lang-en" lang="en">Rainy days</span></a>
+<h2>FAQ</h2>
+{faq.map(([a,b,c,d])=><details><summary><span class="lang-fil">{a}</span><span lang="en" class="lang-en">{b}</span></summary><p class="lang-fil">{c}</p><p lang="en" class="lang-en">{d}</p></details>)}
+<h2><span class="lang-fil">Mga sanggunian</span><span class="lang-en" lang="en">Visitor information</span></h2>
+{sources.map(([label,href])=><a class="source" href={href} rel="noreferrer">{label}</a>)}
+</section>
+<footer><span class="lang-fil">Malayang gabay para sa bisita</span><span class="lang-en" lang="en">Independent visitor guide</span>
+<PrivacyNotice />
+</footer>
+</main>
+<script is:inline>
+
+      (function () {
+        function apply(lang) {
+          var en = lang === 'en';
+          var root = document.documentElement;
+          root.classList.toggle('lang-en', en);
+          root.lang = en ? 'en' : 'fil';
+          document.querySelectorAll('[data-lang]').forEach(function (b) {
+            var on = b.getAttribute('data-lang') === lang;
+            b.classList.toggle('is-active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          });
+
+        }
+        var saved = 'fil';
+        try { saved = localStorage.getItem('isk_lang') || 'fil'; } catch (e) {}
+        apply(saved);
+        document.querySelectorAll('[data-lang]').forEach(function (b) {
+          b.addEventListener('click', function () { var lang = b.getAttribute('data-lang'); apply(lang); try { localStorage.setItem('isk_lang', lang); } catch (e) {} });
+        });
+      })();
+
+</script>
+</body>
+</html>
+<style>
+main{margin:auto;width:min(94%,52rem);padding:1rem 0 4rem;font-size:1.0625rem;line-height:1.65;overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+button,b{display:inline-grid;place-items:center;min-width:2.75rem;min-height:2.75rem;border-radius:50%;color:white;background:#17372c}
+button{cursor:pointer;border:2px solid #17372c}
+button[aria-pressed=false]{background:transparent;color:#17372c}
+h1,h2,h3{font-weight:bold;line-height:1.2;color:#17372c;margin:1.2rem 0 .65rem}
+h1{font-size:clamp(2rem,6vw,3.5rem)}h2{font-size:2rem}h3{font-size:1.45rem}
+p,footer{margin:1rem 0}a{text-decoration:underline;text-underline-offset:.2em;color:#194f43}
+.atlas{display:grid;gap:1.5rem;margin:2rem auto}
+figure{width:min(100%,23rem);margin:0 auto;align-self:start}
+svg{width:100%;font-family:system-ui,sans-serif}
+nav div{border-left:5px solid;padding-left:.85rem;margin-bottom:1.2rem}
+nav a,.source{display:block}
+nav a:first-child,summary{font-weight:750;cursor:pointer}
+section{padding:1rem 0;border-top:5px solid #17372c}
+article,details{border-top:1px solid #cec3ae;padding:.7rem 0}
+:target{scroll-margin-top:1rem}
+@media(min-width:48rem){.atlas{grid-template-columns:1fr 1fr}figure{position:sticky;top:1rem}}
+.private-tour{padding:1rem;background:#f8f1e2;border:1px solid #ac9472;border-radius:.75rem}
+.private-tour h3{margin-top:0}
+.private-tour a{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;box-sizing:border-box;padding:.75rem 1rem;background:#17372c;color:#fff;text-align:center;font-weight:750;line-height:1.4;border-radius:.5rem}
+.private-tour a:hover{background:#0b251b}
+.private-tour a:focus-visible{outline:3px solid #803615;outline-offset:4px}
+</style>

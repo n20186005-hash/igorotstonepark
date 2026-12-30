@@ -1,4 +1,5 @@
 ---
+import PrivacyNotice from '../components/PrivacyNotice.astro';
 import '../styles/global.css';
 import { mapsReviewSnapshot, reviewDateFil, reviewDateEn } from '../data/maps';
 
@@ -129,6 +130,7 @@ const navLinks = [
         </div>
       </div>
       <div class="border-t border-white/10 px-5 py-5 text-center text-xs leading-5 text-white/55 lg:px-10">Hindi ito opisyal na website ng Igorot Stone Kingdom Inc.; independent visitor guide lamang ito at maaaring magbago ang rates, oras at policies nang walang abiso rito. · <span class="lang-fil">Rating sa Maps: naitala noong <time datetime={mapsReviewSnapshot.checkedOn}>{reviewDateFil}</time></span><span class="lang-en">Maps rating checked: <time datetime={mapsReviewSnapshot.checkedOn}>{reviewDateEn}</time></span></div>
+      <PrivacyNotice />
     </footer>
 
     <script is:inline>

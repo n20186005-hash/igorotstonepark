@@ -1,5 +1,5 @@
 // Minimal, cache-safe service worker for the Igorot Stone Kingdom visitor guide.
-// Strategy: network-first for page navigations (so the live SSR / weather stays fresh),
+// Strategy: network-first for page navigations,
 // cache-first for static assets, and never touch the /api/ weather endpoint.
 const CACHE = 'isk-v1';
 const PRECACHE = ['/', '/favicon.svg', '/site.webmanifest', '/apple-touch-icon.png', '/favicon-32.png'];
@@ -24,7 +24,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;          // leave Google Maps etc. to network
-  if (url.pathname.startsWith('/api/')) return;              // never cache the live weather API
+  if (url.pathname.startsWith('/api/')) return;              // bypass API requests
+
+  // Never substitute the analytics-enabled home page for the independent map.
+  if (['/baguio-travel-map', '/baguio-travel-map/', '/baguio-travel-map/index.html', '/baguio-travel-map.html'].includes(url.pathname)) return;
 
   if (req.mode === 'navigate') {
     event.respondWith(

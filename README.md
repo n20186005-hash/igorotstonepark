@@ -5,7 +5,7 @@ Isang custom, single-page Astro site para sa Igorot Stone Kingdom sa Baguio. Fil
 ## Stack at version pins
 
 - Astro `7.3.3`
-- `@astrojs/cloudflare` `14.3.2` (hybrid SSR para sa `/api/weather`)
+- `@astrojs/cloudflare` `14.3.2` (Cloudflare Worker)
 - Tailwind CSS `4.3.3` + `@tailwindcss/vite` `4.3.3`
 - TypeScript `6.0.3`
 - `@astrojs/check` `0.9.10` — peer range nito ay sumusuporta sa TypeScript 6
@@ -14,7 +14,7 @@ Isang custom, single-page Astro site para sa Igorot Stone Kingdom sa Baguio. Fil
 - Node.js `24.19.0` LTS sa `engines` at `.node-version`
 - Cloudflare Wrangler `4.120.1` ay exact-pinned sa `deploy` script sa pamamagitan ng `pnpm dlx`
 
-Walang database, login o CMS. Ang content pages ay prerendered (static), pero ang `/api/weather` endpoint ay tumatakbo sa Cloudflare Worker para sa server-side weather fetch + cache (hybrid output via `@astrojs/cloudflare`).
+Walang database, login o CMS. Ang content pages ay prerendered (static), at may direktang link sa opisyal na forecast ng PAGASA.
 
 ## Domain: isang lugar lang ang babaguhin
 
@@ -46,7 +46,7 @@ pnpm build
 pnpm deploy
 ```
 
-Ang `wrangler.jsonc` ay Worker config na gumagamit ng `@astrojs/cloudflare` adapter: ang `main` ay ang Astro server entrypoint at ang `assets.directory` ay `./dist/client` para sa prerendered pages. Ang `/api/weather` ay hinahawakan ng Worker (server-side Open-Meteo fetch + Cloudflare cache).
+Ang `wrangler.jsonc` ay Worker config na gumagamit ng `@astrojs/cloudflare` adapter: ang `main` ay ang Astro server entrypoint at ang `assets.directory` ay `./dist/client` para sa prerendered pages. Ang dating `/api/weather` ay nagbabalik ng 410 nang walang pagkuha o pag-cache ng datos.
 
 ## Required clean-environment check
 

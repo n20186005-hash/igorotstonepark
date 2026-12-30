@@ -121,6 +121,12 @@ const faqLd = {
     <h2 class="text-3xl font-bold text-[#17372c] md:text-4xl">
       <span class="lang-fil">Mga kaugnay na gabay</span><span class="lang-en">Related guides</span>
     </h2>
+    {topic.group === 'itinerary' && (
+      <a href="/baguio-travel-map/" class="mt-6 block text-lg font-bold underline">
+        <span class="lang-fil">Mapa ng Baguio at La Trinidad · 5 ruta at 15 hintuan</span>
+        <span class="lang-en">Baguio and La Trinidad map · 5 routes and 15 stops</span>
+      </a>
+    )}
     <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         topic.related.map((slug) => {
